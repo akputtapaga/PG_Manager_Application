@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
+
+/*
+  Design direction (see DESIGN-NOTES.md):
+  Monarch-style warm linen canvas + white paper cards + one decisive accent (cobalt, from Mercury).
+  The accent is ONLY for primary actions and the active nav item. Status colours carry meaning only.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #f4f2ee;
+  --paper: #ffffff;
+  --sunken: #ece9e4;
+  --ink: #22201d;
+  --graphite: #6f6b66;
+  --faint: #a29d97;
+  --stone: #e3dfd9;
+  --stone-strong: #d3cec7;
+  --accent: #4b5be6;
+  --accent-ink: #ffffff;
+  --accent-soft: #eceefd;
+  --paid: #2f7d50;
+  --paid-soft: #e4f1e8;
+  --due: #a66a0f;
+  --due-soft: #fbefd9;
+  --overdue: #c03b33;
+  --overdue-soft: #f9e2df;
+  --notice: #5b5f73;
+  --shadow-subtle: 0 1px 2px rgba(34, 32, 29, 0.05);
+  --shadow-float: 0 12px 32px -8px rgba(34, 32, 29, 0.18), 0 2px 6px rgba(34, 32, 29, 0.06);
+}
+
+.dark {
+  --canvas: #15151c;
+  --paper: #1d1d26;
+  --sunken: #191921;
+  --ink: #ededf3;
+  --graphite: #a5a5b2;
+  --faint: #6f6f7c;
+  --stone: #2b2b36;
+  --stone-strong: #383845;
+  --accent: #6573f0;
+  --accent-soft: #252848;
+  --paid: #5cc184;
+  --paid-soft: #1c3226;
+  --due: #e0a84a;
+  --due-soft: #3a2d17;
+  --overdue: #f07a70;
+  --overdue-soft: #3d1f1d;
+  --notice: #a3a7bb;
+  --shadow-subtle: none;
+  --shadow-float: 0 16px 40px -8px rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-paper: var(--paper);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-faint: var(--faint);
+  --color-stone: var(--stone);
+  --color-stone-strong: var(--stone-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-paid: var(--paid);
+  --color-paid-soft: var(--paid-soft);
+  --color-due: var(--due);
+  --color-due-soft: var(--due-soft);
+  --color-overdue: var(--overdue);
+  --color-overdue-soft: var(--overdue-soft);
+  --color-notice: var(--notice);
+  --font-sans: "Inter Variable", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", "Source Serif 4", Georgia, serif;
+  --shadow-subtle: var(--shadow-subtle);
+  --shadow-float: var(--shadow-float);
+  --radius-card: 14px;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Display type: Fraunces at a light weight with tight tracking (Monarch's signature). */
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72, "SOFT" 30;
+  font-weight: 380;
+  letter-spacing: -0.035em;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-subtle);
+}
+
+/* Bed tiles get a hatch pattern when vacant. */
+.hatch {
+  background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in oklab, var(--stone-strong) 55%, transparent) 6px 7px);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.pop {
+  animation: pop 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes shimmer {
+  from {
+    background-position: -200px 0;
+  }
+  to {
+    background-position: 200px 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--sunken) 0, var(--stone) 50%, var(--sunken) 100%);
+  background-size: 400px 100%;
+  animation: shimmer 1.2s linear infinite;
+  border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .pop,
+  .skeleton {
+    animation: none;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
